@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Converter</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="ri-exchange-box-fill"></i>
+            <p>Converter</p>
+        </div>
+        <div class="lang">
+            <i class="ri-global-line"></i>
+            <p>EN</p>
+        </div>
+    </header>
+    <div class="in_body">
+        <div class="t_box">
+            <h1>Convert <span>Word to PDF </span>Free:<br>Right in Your Browser</h1>
+            <p>Convert your Word documents into fully editable PDFs in seconds with Nitro’s free online tool.</p>
+        </div>
+        <div class="Converter_type">
+            <p>Select conversion tool</p>
+             <div class="custom-select-wrapper">
+                <div class="select" id="customSelect">
+                    <p id="selectedText">-- Select Converter--</p>
+                    <i class="ri-arrow-drop-down-fill" id="dropdownIcon"></i>
+                </div>
+                <ul class="options-list" id="optionsList"></ul>
+            </div>
+        </div>
+        <div class="parent-uplaod-form">
+            <div class="upload-form">
+                <h3>Upload file</h3>
+                <div class="use-info">
+                    <div class="circle-text">
+                        <div class="circle">
+                        <p>1</p>
+                        </div>
+                        <p>Choose a file</p>
+                    </div>
+                    
+                    <div class="circle-text">
+                        <div class="circle">
+                            <p>2</p>
+                        </div>
+                        <p>Convert in a click</p>
+                    </div>
+                        
+                    <div class="circle-text">
+                        <div class="circle">
+                            <p>3</p>
+                        </div>
+                        <p>Download your PDF</p>
+                    </div>
+                        
+                </div>
+                <div class="box-1">
+                    <div class="box-2" id="box-2">
+                        <div class="upload" id="upload">
+                            <p id="p-1">Drop your file here <span>or</span></p>
+                            <input type="file" id="fileInput" style="display: none;" />
+                            <button id="openBtn"><i class="ri-export-line"></i>  <span>Upload File</span></button>
+                        </div>
+                        <div class="supported-formats" id="supported-formats">
+                            <p id="p-2">Supported formats: .doc, .docx. Max file size: 25MB</p>
+                            <p id="p-error"></p>
+                        </div>
+                        <div class="show-info-about-file" id="show-info-about-file">
+                            <lord-icon
+                                src="https://cdn.lordicon.com/fttvwdlw.json"
+                                trigger="loop"
+                                stroke="light"
+                                state="hover-roll"
+                                colors="primary:#3080e8,secondary:#b4b4b4"
+                                style="width:100px;height:100px">
+                            </lord-icon>
+                            <p id="loading-text"></p>
+                        </div>
+                        <div class="download-filename" id="download-filename">
+                            <div class="filename-box">
+                                <i class="ri-file-line"></i>
+                                <p id="file-name-text"></p>
+                                <button class="restart-btn" id="restart-btn">
+                                    <i class="ri-restart-line"></i>
+                                    Restart
+                                </button>
+                            </div>
+                            <button id="download-btn" id="download-btn">
+                                <i class="ri-download-2-fill"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-upload-form">
+                    <p>I acknowledge Nitro's Privacy Policy. I represent and warrant that only my information is contained in any documents converted and give my consent to the processing of such information.</p>
+                     <button class="preview-btn" id="preview-btn">
+                                <i class="ri-eye-line"></i>
+                                Preview
+                    </button>
+                </div>
+            </div>
+            <div class="preview-html" id="preview-html">
+
+            </div>
+        </div>
+        <div class="button-body">
+            <h1>How to convert PDF to Word for free with Nitro</h1>
+            <ul>
+                <li><strong>Choose your PDF </strong> <br>
+                    Click <strong>Upload a file</strong> or <strong>drag-and-drop</strong> to choose the document you want to convert to Word.</li>
+                <li><strong>Select PDF to Word </strong><br> 
+                    Make sure <strong>PDF to Word</strong> is selected in the dropdown menu (this is the default setting and should already be selected).</li>
+                <li><strong>Convert your file </strong><br>
+                    Click the orange <strong>Convert Now</strong> button. Nitro will automatically start processing your file.</li>
+                <li><strong>Download your PDF </strong><br>
+                    Once conversion is complete, your new PDF will be ready for secure download.<br>
+            </ul>
+            <p>No registration or email required. Works on Windows, Mac, and mobile.</p>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-logo">
+            <div class="footer-logo-text">
+                <i class="ri-exchange-box-fill"></i>
+                <p>Converter</p>
+            </div>
+            
+            <Ul>
+                <li><i class="ri-telegram-2-fill"></i></li>
+                <li><i class="ri-youtube-line"></i></li>
+                <li><i class="ri-facebook-fill"></i></li>
+                <li><i class="ri-linkedin-fill"></i></li>
+            </Ul>
+        </div>
+        <div class="footer-text">
+            <ul>
+                <li>Integrations & API Connectivity</li>
+                <li>Terms of Service</li>
+                <li>Cookie Policy</li>
+                <li>Copyright Policy</li>
+                <li>All Terms & Policies</li>
+            </ul>
+            <p>© 2025 Nitro Software, Inc. All rights reserved.</p>
+            <p>Nitro, the Nitro logo, Nitro Productivity Platform, Nitro PDF Pro, Nitro Sign, and Nitro Analytics are trademarks and/or registered trademarks, of Nitro Software, Inc. or its affiliates in the United States and/or other countries.</p>
+        </div>
+    </footer>
+</body>
+<script src="index.js"></script>
+</html>
